@@ -18,7 +18,7 @@ ghcr.io/panda-995/animal-world-cup:latest
 ## Quick start
 
 ```bash
-docker compose up --build
+docker compose up -d
 ```
 
 Or pull the published image directly:
@@ -51,11 +51,16 @@ The default `docker-compose.yml` publishes:
 13001 -> LAN relay
 ```
 
-If you change `LAN_PORT`, rebuild the image because the browser bundle also
-needs the relay port:
+The published image is built for LAN relay port `13001`. Keep `LAN_PORT` at the
+default value when using `ghcr.io/panda-995/animal-world-cup:latest`.
+
+If you need a different relay port inside the container, build and tag a custom
+image with `NEXT_PUBLIC_LAN_PORT` set to that value, set `LAN_PORT` to the same
+value, then update the compose image name:
 
 ```bash
-docker compose up --build
+docker build --build-arg NEXT_PUBLIC_LAN_PORT=13002 \
+  -t your-registry/animal-world-cup:lan-13002 .
 ```
 
 If the lobby QR code shows an unreachable container IP, create a local `.env`
@@ -73,7 +78,7 @@ On a Linux server, host networking gives the LAN relay the same network view as
 the host machine:
 
 ```bash
-docker compose -f docker-compose.linux-host.yml up --build
+docker compose -f docker-compose.linux-host.yml up -d
 ```
 
 This is the preferred mode for local multiplayer on a LAN.

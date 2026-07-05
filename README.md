@@ -100,7 +100,7 @@ See [docs/docker.md](./docs/docker.md). Full Docker mode runs the Next.js app on
 `13000` and the LAN relay on `13001`:
 
 ```bash
-docker compose up --build
+docker compose up -d
 ```
 
 ### 📄 许可证
@@ -188,7 +188,7 @@ See [docs/docker.md](./docs/docker.md). Full Docker mode runs the Next.js app on
 `13000` and the LAN relay on `13001`:
 
 ```bash
-docker compose up --build
+docker compose up -d
 ```
 
 ### 📄 License

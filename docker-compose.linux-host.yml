@@ -1,10 +1,6 @@
 services:
   animal-cup:
-    build:
-      context: .
-      args:
-        NEXT_PUBLIC_LAN_PORT: "${LAN_PORT:-13001}"
-    image: animal-cup:local
+    image: ghcr.io/panda-995/animal-world-cup:latest
     network_mode: host
     restart: unless-stopped
     environment:
