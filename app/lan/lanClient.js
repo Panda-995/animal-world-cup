@@ -11,12 +11,16 @@
 //   lan.send({ t: "host", room });
 //   lan.close();
 
-export const LAN_PORT = 13001;
+export const LAN_PORT = Number(process.env.NEXT_PUBLIC_LAN_PORT || 13001);
 
 export function lanWsUrl() {
   if (typeof window === "undefined") return null;
+  const params = new URLSearchParams(window.location.search);
+  const override = params.get("lanWs");
+  if (override) return override;
+  const protocol = window.location.protocol === "https:" ? "wss" : "ws";
   const host = window.location.hostname || "127.0.0.1";
-  return `ws://${host}:${LAN_PORT}`;
+  return `${protocol}://${host}:${LAN_PORT}`;
 }
 
 export function createLanClient({ onMessage, onOpen, onClose } = {}) {

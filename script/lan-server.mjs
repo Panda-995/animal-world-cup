@@ -14,6 +14,10 @@ import { WebSocketServer } from "ws";
 import os from "node:os";
 
 const PORT = Number(process.env.LAN_PORT || 13001);
+const WEB_PORT = Number(process.env.WEB_PORT || process.env.PORT || 13000);
+const PUBLIC_HOST = String(process.env.LAN_PUBLIC_HOST || process.env.PUBLIC_HOST || "").trim();
+const PUBLIC_WEB_PORT = Number(process.env.LAN_PUBLIC_WEB_PORT || WEB_PORT);
+const PUBLIC_SCHEME = String(process.env.LAN_PUBLIC_SCHEME || "http").replace(/:$/, "");
 const SLOTS = 2; // slot 0 = red (P1), slot 1 = blue (P2)
 const HOST_GRACE_MS = 25000; // keep room alive across lobby -> match navigation
 
@@ -29,6 +33,19 @@ function lanIP() {
     }
   }
   return prefer[0] || "127.0.0.1";
+}
+
+function hostFromRequest(req) {
+  const raw = String(req.headers["x-forwarded-host"] || req.headers.host || "");
+  const first = raw.split(",")[0].trim();
+  if (!first) return "";
+  const host = first.startsWith("[") ? first.slice(1).split("]")[0] : first.split(":")[0];
+  if (!host || host === "localhost" || host === "127.0.0.1" || host === "::1") return "";
+  return host;
+}
+
+function publicHost(requestHost = "") {
+  return PUBLIC_HOST || requestHost || lanIP();
 }
 
 // rooms: code -> { host, pads:Map<padId,{ws,name,slot,ready}>, graceTimer }
@@ -68,12 +85,13 @@ function pushRoster(room) {
 
 const wss = new WebSocketServer({ port: PORT, host: "0.0.0.0" });
 
-wss.on("connection", (ws) => {
+wss.on("connection", (ws, req) => {
   // Connection identity is established by the first message (hello/host or
   // hello/pad). Until then the socket is anonymous.
   ws.__role = null; // "host" | "pad"
   ws.__room = null;
   ws.__padId = null;
+  ws.__requestHost = hostFromRequest(req);
 
   ws.on("message", (raw) => {
     let msg;
@@ -96,7 +114,16 @@ wss.on("connection", (ws) => {
       }
       ws.__role = "host";
       ws.__room = code;
-      send(ws, { t: "hosted", room: code, ip: lanIP(), port: 13000, slots: SLOTS });
+      const host = publicHost(ws.__requestHost);
+      send(ws, {
+        t: "hosted",
+        room: code,
+        ip: host,
+        host,
+        port: PUBLIC_WEB_PORT,
+        scheme: PUBLIC_SCHEME,
+        slots: SLOTS,
+      });
       pushRoster(room);
       return;
     }
@@ -172,6 +199,5 @@ wss.on("connection", (ws) => {
   });
 });
 
-const ip = lanIP();
-console.log(`[lan] relay listening on ws://${ip}:${PORT}  (phones join via http://${ip}:13000/pad)`);
-
+const ip = publicHost();
+console.log(`[lan] relay listening on ws://${ip}:${PORT}  (phones join via ${PUBLIC_SCHEME}://${ip}:${PUBLIC_WEB_PORT}/pad)`);

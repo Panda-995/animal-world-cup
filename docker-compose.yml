@@ -1,0 +1,21 @@
+services:
+  animal-cup:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_LAN_PORT: "${LAN_PORT:-13001}"
+    image: animal-cup:local
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-13000}:13000"
+      - "${LAN_PORT:-13001}:${LAN_PORT:-13001}"
+    environment:
+      NODE_ENV: production
+      WEB_PORT: "13000"
+      LAN_PORT: "${LAN_PORT:-13001}"
+      ENABLE_LAN_RELAY: "${ENABLE_LAN_RELAY:-true}"
+      LAN_PUBLIC_HOST: "${LAN_PUBLIC_HOST:-}"
+      LAN_PUBLIC_WEB_PORT: "${APP_PORT:-13000}"
+      LAN_PUBLIC_SCHEME: "${LAN_PUBLIC_SCHEME:-http}"
+      REACTUS_BASE_URL: "${REACTUS_BASE_URL:-}"
+      PROJECT_ID: "${PROJECT_ID:-}"

@@ -83,6 +83,15 @@ pnpm dev:lan
 | `pnpm build:worker` | 构建 Cloudflare Workers 版本 |
 | `pnpm start` | 运行生产构建 |
 
+### Docker
+
+See [docs/docker.md](./docs/docker.md). Full Docker mode runs the Next.js app on
+`13000` and the LAN relay on `13001`:
+
+```bash
+docker compose up --build
+```
+
 ### 📄 许可证
 
 本项目基于 [Apache License 2.0](./LICENSE) 开源。
@@ -161,6 +170,15 @@ wireless gamepads.
 | `pnpm build` | Production build |
 | `pnpm build:worker` | Build for Cloudflare Workers |
 | `pnpm start` | Run the production build |
+
+### Docker
+
+See [docs/docker.md](./docs/docker.md). Full Docker mode runs the Next.js app on
+`13000` and the LAN relay on `13001`:
+
+```bash
+docker compose up --build
+```
 
 ### 📄 License
 

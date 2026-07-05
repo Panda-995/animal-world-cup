@@ -10,13 +10,15 @@
     "prebuild": "rm -rf .next",
     "build": "node script/stamp-sw-version.mjs && node script/safe-build.mjs",
     "build:worker": "rm -rf .next .open-next && node script/stamp-sw-version.mjs && opennextjs-cloudflare build",
-    "start": "next start -p 13000"
+    "start": "next start -p 13000",
+    "start:docker": "node script/docker-start.mjs"
   },
   "dependencies": {
     "next": "15.5.19",
     "qrcode": "^1.5.4",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "ws": "^8.18.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250109.0",
@@ -24,14 +26,6 @@
     "@types/react": "19.2.17",
     "sharp": "^0.34.5",
     "typescript": "5.8.2",
-    "wrangler": "^4.86.0",
-    "ws": "^8.18.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "sharp",
-      "esbuild",
-      "workerd"
-    ]
+    "wrangler": "^4.86.0"
   }
 }

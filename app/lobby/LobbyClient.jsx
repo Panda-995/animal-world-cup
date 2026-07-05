@@ -26,6 +26,22 @@ function Portrait({ id }) {
   );
 }
 
+function isLoopbackHost(host) {
+  return !host || host === "localhost" || host === "127.0.0.1" || host === "::1";
+}
+
+function buildJoinUrl(msg) {
+  const current = new URL(window.location.href);
+  const scheme = msg.scheme || current.protocol.replace(":", "") || "http";
+  const host = isLoopbackHost(current.hostname) ? (msg.host || msg.ip || current.hostname) : current.hostname;
+  const port = current.port || msg.port || "";
+  const standard =
+    (scheme === "http" && String(port) === "80") ||
+    (scheme === "https" && String(port) === "443");
+  const portPart = port && !standard ? `:${port}` : "";
+  return `${scheme}://${host}${portPart}/pad?room=${msg.room}`;
+}
+
 export default function LobbyClient({ red, blue, side, ai, time }) {
   const { t } = useLocale();
   const router = useRouter();
@@ -40,7 +56,7 @@ export default function LobbyClient({ red, blue, side, ai, time }) {
       onMessage(msg) {
         if (msg.t === "hosted") {
           setRoom(msg.room);
-          const url = `http://${msg.ip}:${msg.port}/pad?room=${msg.room}`;
+          const url = buildJoinUrl(msg);
           setJoin(url);
           QRCode.toDataURL(url, { margin: 1, width: 320, color: { dark: "#1d3d16", light: "#ffffff" } })
             .then(setQr)
