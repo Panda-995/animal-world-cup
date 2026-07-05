@@ -14,6 +14,17 @@ Pick from 8 animal national teams, set your formation, and watch fully simulated
 
 ---
 
+## Source / Attribution
+
+This repository is developed from the original open-source project
+[NeoXu954/animal-world-cup](https://github.com/NeoXu954/animal-world-cup).
+This version adds Docker deployment, LAN-friendly container configuration, and
+automatic multi-architecture image builds.
+
+本仓库基于原开源项目
+[NeoXu954/animal-world-cup](https://github.com/NeoXu954/animal-world-cup)
+开发，主要补充 Docker 部署、局域网容器适配和多架构镜像自动构建。
+
 <a name="中文"></a>
 
 ## 中文

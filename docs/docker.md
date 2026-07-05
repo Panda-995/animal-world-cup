@@ -7,10 +7,24 @@ Animal Cup needs two runtime services for the full feature set:
 
 The Docker setup runs both in one container through `script/docker-start.mjs`.
 
+This Dockerized version is based on the original open-source project
+[NeoXu954/animal-world-cup](https://github.com/NeoXu954/animal-world-cup).
+The published multi-architecture image tag is:
+
+```text
+ghcr.io/panda-995/animal-world-cup:latest
+```
+
 ## Quick start
 
 ```bash
 docker compose up --build
+```
+
+Or pull the published image directly:
+
+```bash
+docker pull ghcr.io/panda-995/animal-world-cup:latest
 ```
 
 Open:
