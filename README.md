@@ -194,3 +194,15 @@ docker compose up -d
 ### 📄 License
 
 Released under the [Apache License 2.0](./LICENSE).
+
+---
+
+## Support | 支持
+
+如果这个项目对你有帮助，欢迎赞赏支持！
+
+<p align="center">
+  <img src=".github/赞赏码.png" width="200" alt="赞赏码">
+  <br>
+  <sub>赞赏码</sub>
+</p>
